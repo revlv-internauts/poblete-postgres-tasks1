@@ -1,0 +1,54 @@
+CREATE TABLE flood_control_projects
+(
+    id bigserial,
+    project_name varchar(50),
+    location varchar(50),
+    region varchar(50),
+    implementing_agency varchar(50),
+    budget_amount numeric check (budget_amount >= 0),
+    funding_source varchar(50),
+    start_date date,
+    end_date date,
+    status varchar(50),
+    remarks text
+);
+
+INSERT INTO flood_control_projects (project, location, region, implementing_agency, budget_amount, funding_source, start_date, end_date, status, remarks)
+VALUES 
+    ('Arayat Riverbank Project', 'Pampanga', 'Region III', 'DPWH', 7570000000, 'ODA', '2024-03-04', NULL, 'Ongoing', 'Repeated repairs ballooned cost; structural failure due to substandard materials.'),           
+    ('Bauang River Basin Project', 'La Union', 'Region I', 'DPWH', 1600000000, 'ADB', NULL, NULL, 'Planned', 'Huge budget inflation via insertions; project likely overbudget, and infeffective.'),
+    ('Naujan Dike', 'Oriental Mindoro', 'Region IV-B', 'DPWH', 2550000000, 'DPWH', '2023-11-10', NULL, 'Ongoing', 'Massive allocations but infrastructure collapsed; a 193 million Peso project found non-existent.'),
+    ('Bulacan "Ghost Projects"', 'Bulacan', 'Region III', 'DPWH', 96490000, 'NEP', NULL, NULL, 'Suspended', 'Projects funded but no structure built-called "illusion" by Lacson.'),
+    ('Mansaya Creek Revetment', 'Iloilo City', 'Region VI', 'DPWH', 37000000, 'ICDEO', NULL, NULL, 'Completed', 'Built but ineffective-obstructions blocked natural flow.'),
+    ('Metro Manila Flood Management Project Phase 1', 'Metro Manila', 'NCR', 'MMDA', 52570000000, 'AIIB', '2018-03-15', '2026-11-30', 'Ongoing', '58 projects incomplete; caused 32.9 million Peso in penalties.'),
+    ('Puerto Princesa Flood Control', 'Puerto Princesa', 'Region IV-B', 'DPWH', 120000000, 'DPWH', NULL, NULL, 'Ongoing', 'Low completion rate; floods followed COA report.'),
+    ('Nangka River Flood Control', 'Marikina City', 'NCR', 'DPWH', 45000000, 'GAA', NULL, NULL, 'Completed', 'Replacement of riprap and concrete gravity walls along Nangka River; 91% done by late 2019.'),
+    ('Pasig-Marikina River Channel Improvement Project', 'Marikina City', 'NCR', 'JICA', 57600000000, 'ODA', NULL, NULL, 'Ongoing', 'Major channel widening, dredging, Manggahan Control Gate addition; delayed due to funding and schedule slippages.'),
+    ('CIA-FRIMP', 'Cavite', 'Region IV-A', 'DPWH', 22000000000, 'JICA', NULL, NULL, 'Ongoing', 'Scope expanded to include wider diversion channels, drainage, sluice gates, and resettlement; now 44.21% complete as of September 2024.'),
+    ('Baliuag Ghost River Wall', 'Baliuag', 'Region III', 'DPWH', 55700000, 'DPWH', NULL, NULL, 'Completed', 'No construction found on site despite payment; contractor was blacklisted and charged.'),
+    ('Butuanon River Riprap', 'Cebu', 'Region VII', 'DPWH', 90000000, 'DPWH', NULL, NULL, 'Ongoing', 'A 15-linear meter riprap collapsed due to construction lapses (e.g., missing rebar).'),
+    ('Rock Netting - Kennon Road', 'Benguet', 'CAR', 'DPWH', 264190000, 'DPWH', NULL, NULL, 'Suspended', 'Failed protection works; erosion continued, costs to redo likely another 260 million Peso up to 500 million Peso.');
+
+--Basic Retrieval
+--1.
+SELECT * 
+FROM flood_control_projects
+WHERE region = 'Region III';
+--2.
+SELECT project_name, budget_amount, status
+FROM flood_control_projects
+WHERE location = 'Marikina City';
+
+--Filtering & Conditions
+--1.
+SELECT * 
+FROM flood_control_projects
+WHERE budget_amount > 100000000;
+--2.
+SELECT * 
+FROM flood_control_projects
+WHERE status = 'Ongoing';
+--3.
+SELECT * 
+FROM flood_control_projects
+ORDER BY budget_amount DESC;
